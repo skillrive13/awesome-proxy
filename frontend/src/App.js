@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import axios from "axios";
 import useSWR, { mutate } from "swr";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
@@ -119,7 +119,7 @@ const Header = ({ onTest, busy, hasProxies }) => (
           disabled={busy || !hasProxies}
           data-testid="header-test-all-btn"
         >
-          {busy ? <Spinner className="animate-spin" /> : <Activity weight="bold" />}
+          {busy ? <Spinner className="animate-spin" size={14} /> : <Activity size={14} />}
           Test all
         </Btn>
       </div>
