@@ -1,0 +1,51 @@
+services:
+  app:
+    image: 'jc21/nginx-proxy-manager:2.12.6'
+    restart: unless-stopped
+    ports:
+      - '80:80'                  # public HTTP
+      - '443:443'                # public HTTPS
+      - '127.0.0.1:81:81'        # admin UI — bound to loopback only; reach via SSH tunnel
+    environment:
+      TZ: 'Australia/Brisbane'
+      DB_MYSQL_HOST: 'db'
+      DB_MYSQL_PORT: 3306
+      DB_MYSQL_USER: 'npm'
+      DB_MYSQL_PASSWORD: '${DB_PASSWORD}'
+      DB_MYSQL_NAME: 'npm'
+      # DISABLE_IPV6: 'true'     # uncomment if your host has no IPv6
+    volumes:
+      - ./data:/data
+      - ./letsencrypt:/etc/letsencrypt
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - front
+      - back
+
+  db:
+    image: 'linuxserver/mariadb:10.11'
+    restart: unless-stopped
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: 'Australia/Brisbane'
+      MYSQL_ROOT_PASSWORD: '${DB_ROOT_PASSWORD}'
+      MYSQL_DATABASE: 'npm'
+      MYSQL_USER: 'npm'
+      MYSQL_PASSWORD: '${DB_PASSWORD}'
+    volumes:
+      - ./mariadb:/config
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - back
+
+networks:
+  front:
+  back:
+    internal: true   # db is NOT reachable from outside the compose network
