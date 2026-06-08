@@ -85,7 +85,7 @@ def test_delete_single_and_404():
     target_id = rows[0]["id"]
     r = requests.delete(f"{API}/proxies/{target_id}")
     assert r.status_code == 200
-    assert r.json()["deleted"] is True
+    assert r.json()["deleted"] == True
     # 404 if missing
     r2 = requests.delete(f"{API}/proxies/nonexistent-id-xyz")
     assert r2.status_code == 404

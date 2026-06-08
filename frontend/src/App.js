@@ -431,8 +431,8 @@ const ActivityLog = ({ events }) => (
       {events.length === 0 && (
         <div className="text-[#52525B]">// no events yet</div>
       )}
-      {events.map((e, i) => (
-        <div key={i} className="flex gap-2">
+      {events.map((e) => (
+        <div key={e.id} className="flex gap-2">
           <span className="text-[#52525B] shrink-0">
             {e.ts.toLocaleTimeString()}
           </span>
@@ -462,7 +462,7 @@ const Dashboard = () => {
   const [events, setEvents] = useState([]);
 
   const pushEvent = (msg, tone = "#A1A1AA") =>
-    setEvents((e) => [{ ts: new Date(), msg, tone }, ...e].slice(0, 80));
+    setEvents((e) => [{ id: `${Date.now()}-${Math.random()}`, ts: new Date(), msg, tone }, ...e].slice(0, 80));
 
   const testOne = async (id) => {
     setBusyIds((s) => new Set(s).add(id));
