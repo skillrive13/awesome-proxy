@@ -1,0 +1,110 @@
+{
+  "theme_and_archetype": {
+    "theme": "DARK",
+    "archetype": "Archetype 4 (Swiss & High-Contrast - Technical Variant)",
+    "reasoning": "This is a technical operator tool (Proxy Health Dashboard) for Network Admins. It needs absolute clarity, data density, and a serious IDE-inspired aesthetic. Dark mode reduces eye strain for long monitoring sessions. High-contrast colors are reserved purely for status signals (Alive, Dead, Elite)."
+  },
+  "typography": {
+    "fonts": {
+      "headings": "JetBrains Mono",
+      "body": "IBM Plex Sans",
+      "mono": "JetBrains Mono"
+    },
+    "scale": {
+      "h1": "text-3xl sm:text-4xl tracking-tight font-bold",
+      "h2": "text-2xl sm:text-3xl tracking-tight font-semibold",
+      "h3": "text-xl sm:text-2xl font-medium",
+      "body": "text-sm sm:text-base leading-relaxed",
+      "labels_mono": "text-xs tracking-[0.05em] uppercase font-mono"
+    },
+    "instructions": "Use JetBrains Mono exclusively for IP addresses, ports, latency stats, tabular numerical data, and Headings to reinforce the terminal/admin vibe. IBM Plex Sans for general readability in descriptions and settings. Avoid generic sans like Inter."
+  },
+  "colors": {
+    "palette": {
+      "base": {
+        "background": "#0A0A0C",
+        "surface": "#121214",
+        "surface_hover": "#1C1C1F",
+        "border": "#27272A"
+      },
+      "text": {
+        "primary": "#F4F4F5",
+        "secondary": "#A1A1AA",
+        "muted": "#52525B"
+      },
+      "status": {
+        "alive_working": "#34C759",
+        "dead_failing": "#FF3B30",
+        "elite": "#007AFF",
+        "anonymous": "#F5A623",
+        "transparent": "#8E8E93"
+      },
+      "accent": {
+        "primary": "#E4E4E7",
+        "primary_hover": "#FFFFFF"
+      }
+    },
+    "instructions": "Strictly adhere to the dark theme. Do NOT use gradients. Use solid fills or 10-15% opacity fills for status badges (e.g., text-[#34C759] bg-[#34C759]/10 for working proxies, with border border-[#34C759]/20). The overall UI should feel monochrome with color injected ONLY where data status dictates it."
+  },
+  "spacing_and_layout": {
+    "grid_system": {
+      "dashboard_mode": "Control Room Grid",
+      "columns": "grid-cols-1 lg:grid-cols-4",
+      "gap": "gap-4 md:gap-6",
+      "instructions": "Pack the widgets tightly. Every pixel must be utilized. Use h-full on children to stretch them evenly. No jagged bottoms."
+    },
+    "padding": {
+      "containers": "p-4 sm:p-6",
+      "cards": "p-4 sm:p-5"
+    },
+    "instructions": "Use optical alignment. Dense spacing. Use 1px borders instead of large soft shadows. Avoid 'floating' cards; make them feel like panels physically embedded into the application dashboard."
+  },
+  "components": {
+    "surfaces": {
+      "style": "Retro-Futurism/Terminal Look mixed with Grid Borders",
+      "cards": "bg-[#121214] border border-[#27272A] rounded-md shadow-none",
+      "headers": "border-b border-[#27272A] bg-[#0A0A0C]/90 backdrop-blur-sm sticky top-0 z-50",
+      "inputs": "bg-[#0A0A0C] border border-[#27272A] focus:border-[#E4E4E7] focus:ring-1 focus:ring-[#E4E4E7] rounded-md text-sm font-mono text-white placeholder-[#52525B]"
+    },
+    "buttons": {
+      "primary": "bg-white text-black hover:bg-gray-200 font-medium rounded-md px-4 py-2 transition-colors",
+      "secondary": "bg-[#121214] border border-[#27272A] text-white hover:bg-[#1C1C1F] hover:border-[#3F3F46] rounded-md px-4 py-2 transition-colors",
+      "danger": "bg-[#FF3B30]/10 text-[#FF3B30] hover:bg-[#FF3B30]/20 border border-[#FF3B30]/30 rounded-md px-4 py-2 transition-colors"
+    },
+    "data_tables": {
+      "style": "Dense, monospace cells for IPs. 1px row borders.",
+      "headers": "text-xs font-mono uppercase tracking-wider text-[#A1A1AA] border-b border-[#27272A] pb-2 text-left",
+      "cells": "py-2.5 text-sm border-b border-[#27272A]/50",
+      "status_badges": "inline-flex items-center px-2 py-0.5 rounded text-[11px] font-medium border uppercase tracking-wider"
+    },
+    "instructions_to_main_agent": [
+      "Run: `yarn add @phosphor-icons/react` to use technical/network iconography instead of Lucide.",
+      "DO NOT use Shadcn Card components if they force rounded-xl or thick shadows. Override them to flat, max rounded-md (4px) with a subtle 1px border (#27272A).",
+      "Tables MUST use monospace fonts for IPs, Ports, and Latency numbers. Text should be left-aligned in tables unless it's an action/menu column.",
+      "For forms, heavily customize Shadcn inputs to match the terminal/IDE aesthetic (flat, dark bg, white borders on focus).",
+      "Add a 'Terminal Log' section or panel that uses `font-mono`, `text-xs`, and green/red text logs to represent live proxy check events."
+    ]
+  },
+  "interactions": {
+    "hover_states": "Subtle background lightening (e.g., bg-[#121214] to bg-[#1C1C1F]). NEVER rely on inheritance; explicitly set hover text colors.",
+    "focus_states": "High contrast ring outline: `focus-visible:ring-1 focus-visible:ring-white focus-visible:ring-offset-1 focus-visible:ring-offset-[#0A0A0C]`.",
+    "motion": "Minimalist. Micro-interactions only (e.g., 100ms fade on hover). No bouncy or slow transitions."
+  },
+  "media": {
+    "image_urls": [
+      {
+        "url": "https://images.unsplash.com/photo-1762163516269-3c143e04175c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwxfHxzZXJ2ZXIlMjByYWNrJTIwZGFya3xlbnwwfHx8fDE3ODA5MzkzODl8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Server rack with blinking green lights. Use as a subtle, low-opacity background (10% opacity) for empty states or the auth page."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1680691257251-5fead813b73e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwyfHxzZXJ2ZXIlMjByYWNrJTIwZGFya3xlbnwwfHx8fDE3ODA5MzkzODl8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Close up of a network switch. Good for banner imagery if a 'Settings' or 'Hardware' module is present."
+      }
+    ],
+    "instructions": "Use images extremely sparingly. The dashboard is utility-first. Only use images for empty states or login pages, and ensure they are overlaid heavily with the base dark color (e.g., bg-[#0A0A0C]/90) to not interfere with text readability."
+  },
+  "accessibility_and_testing": {
+    "contrast": "Text must meet WCAG AA standards. Dimmed text must remain readable. Status colors (Red/Green/Blue/Yellow) must have high contrast against the #0A0A0C background.",
+    "testing_attributes": "All interactive elements, buttons, nav links, and form inputs MUST include `data-testid` attributes (e.g., `data-testid=\"proxy-add-button\"`, `data-testid=\"proxy-list-table\"`, `data-testid=\"export-csv-button\"`)."
+  }
+}
